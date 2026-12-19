@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeDrop | Blood Bank Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark">+</span><div><strong>LifeDrop</strong><small>Blood Bank Management</small></div></div>
+    <nav><a href="#dashboard">Dashboard</a><a href="#donors">Donors</a><a href="#inventory">Inventory</a><a href="#requests">Requests</a></nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">GIVE BLOOD. SHARE LIFE.</p><h1>Every drop can make<br><span>a difference.</span></h1>
+      <p class="hero-copy">A simple student project demo to manage donor records, blood stock and requests.</p>
+      <a class="primary-link" href="#donors">Register a donor</a></div>
+      <div class="hero-art" aria-hidden="true"><div class="drop">♥</div><span class="art-caption">Donate • Care • Save</span></div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Dashboard</h2></div><span class="demo-tag">Demo project</span></div>
+      <div class="stats">
+        <article class="stat-card"><span>Total donors</span><strong id="donorCount">0</strong></article>
+        <article class="stat-card"><span>Blood groups</span><strong>8</strong></article>
+        <article class="stat-card"><span>Units in stock</span><strong id="unitCount">0</strong></article>
+        <article class="stat-card"><span>Requests</span><strong id="requestCount">0</strong></article>
+      </div>
+    </section>
+
+    <section id="donors" class="section two-column">
+      <div><p class="eyebrow">DONOR DETAILS</p><h2>Register a donor</h2><p class="muted">Add sample donor information to this browser-based project.</p></div>
+      <form id="donorForm" class="panel">
+        <label>Full name<input name="name" required maxlength="60" placeholder="Enter donor name"></label>
+        <div class="form-row"><label>Age<input name="age" type="number" min="18" max="65" required placeholder="Age"></label>
+          <label>Blood group<select name="group" required><option value="">Choose</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label></div>
+        <label>Contact number<input name="phone" type="tel" required pattern="[0-9+() -]{7,20}" placeholder="Contact number"></label>
+        <button type="submit">Save donor</button><p class="form-message" id="donorMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section id="inventory" class="section">
+      <div class="section-heading"><div><p class="eyebrow">AVAILABLE STOCK</p><h2>Blood inventory</h2></div></div>
+      <p class="notice">Sample stock for demonstration only. This is not connected to a real blood bank.</p>
+      <div id="stockGrid" class="stock-grid"></div>
+      <form id="stockForm" class="inline-form panel">
+        <label>Blood group<select name="group" required><option value="">Choose group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+        <label>Add units<input name="units" type="number" min="1" max="50" required placeholder="Units"></label>
+        <button type="submit">Update stock</button>
+      </form>
+    </section>
+
+    <section id="requests" class="section two-column">
+      <div><p class="eyebrow">BLOOD REQUEST</p><h2>Request blood</h2><p class="muted">Check the demo stock and record a sample request.</p></div>
+      <form id="requestForm" class="panel">
+        <label>Patient / requester name<input name="name" required maxlength="60" placeholder="Enter name"></label>
+        <div class="form-row"><label>Blood group<select name="group" required><option value="">Choose</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+        <label>Units needed<input name="units" type="number" min="1" max="50" required placeholder="Units"></label></div>
+        <button type="submit">Check and record request</button><p class="form-message" id="requestMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Request history</h2></div></div>
+      <div class="panel table-wrap"><table><thead><tr><th>Name</th><th>Blood group</th><th>Units</th><th>Status</th></tr></thead><tbody id="requestRows"><tr><td colspan="4" class="empty">No requests recorded yet.</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <footer><strong>LifeDrop</strong> · Student project demonstration · Not for real medical or blood-bank use.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
